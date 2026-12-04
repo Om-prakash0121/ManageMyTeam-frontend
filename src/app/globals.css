@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand */
+  --brand: #5b6cf6;
+  --brand-hover: #4f63e8;
+  --brand-muted: rgba(91, 108, 246, 0.12);
+  --brand-border: rgba(91, 108, 246, 0.25);
+
+  /* Surfaces — Linear-style dark slate */
+  --bg-app:      #0d1117;
+  --bg-surface:  #161b22;
+  --bg-elevated: #1c2230;
+  --bg-hover:    #1f2937;
+  --bg-active:   #243044;
+
+  /* Borders */
+  --border:        rgba(255,255,255,0.08);
+  --border-muted:  rgba(255,255,255,0.05);
+  --border-strong: rgba(255,255,255,0.14);
+
+  /* Glass (kept for 3D Galaxy, legacy uses) */
+  --glass-bg:     rgba(22, 27, 34, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --text-primary:   #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted:     #7d8590;
+  --text-inverse:   #0d1117;
+
+  /* Shadows */
+  --shadow-card:  0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 20px 50px -10px rgba(0, 0, 0, 0.65);
+  --shadow-sm2:   0 1px 2px 0 rgba(0, 0, 0, 0.25);
+
+  /* Status palette */
+  --status-active:      #3fb950;
+  --status-active-bg:   rgba(63, 185, 80, 0.1);
+  --status-warn:        #d29922;
+  --status-warn-bg:     rgba(210, 153, 34, 0.12);
+  --status-error:       #f85149;
+  --status-error-bg:    rgba(248, 81, 73, 0.1);
+  --status-info:        #58a6ff;
+  --status-info-bg:     rgba(88, 166, 255, 0.1);
+}
+
+html.light {
+  --brand: #4f63e8;
+  --brand-hover: #4257d4;
+  --brand-muted: rgba(79, 99, 232, 0.08);
+  --brand-border: rgba(79, 99, 232, 0.2);
+
+  --bg-app:      #f3f5f8;
+  --bg-surface:  #ffffff;
+  --bg-elevated: #eef2f6;
+  --bg-hover:    #e6ebf1;
+  --bg-active:   #dce3ec;
+
+  --border:        rgba(15, 23, 42, 0.1);
+  --border-muted:  rgba(15, 23, 42, 0.06);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --glass-bg:     rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(15, 23, 42, 0.1);
+
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #64748b;
+  --text-inverse:   #ffffff;
+
+  --shadow-card:  0 1px 2px 0 rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
+  --shadow-sm2:   0 1px 2px 0 rgba(15, 23, 42, 0.06);
+}
+
+/* ─────────── Base ─────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ─────────── Utility surface classes ─────────── */
+.surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.surface-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+/* Legacy glass — retained for 3D galaxy overlay */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+/* Removes glow effects (kept as no-op classes so old references compile) */
+.glow-brand {}
+.glow-emerald {}
+
+/* ─────────── Scrollbars ─────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.22);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─────────── Focus rings ─────────── */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ─────────── Transition defaults ─────────── */
+a, button { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+
+/* ─────────── View-Only Study Protection ─────────── */
+.study-viewer-protected {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media print {
+  .study-viewer-protected {
+    display: none !important;
+  }
+}
